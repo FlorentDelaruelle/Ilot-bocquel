@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L'îlot Bocquel — Gîte 4 étoiles à Angers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F8F3EC;
+      --warm-white: #FDFAF6;
+      --terracotta: #B85C38;
+      --terracotta-light: #D4795A;
+      --deep-green: #2A3D35;
+      --gold: #C9A96E;
+      --text: #1E1E1E;
+      --text-muted: #6B6358;
+      --border: rgba(184,92,56,0.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5vw;
+      background: rgba(248,243,236,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow .3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,.06); }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; font-weight: 600; letter-spacing: .04em;
+      color: var(--deep-green); text-decoration: none;
+    }
+    .nav-logo span { color: var(--terracotta); }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: .82rem; font-weight: 400;
+      letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--terracotta); }
+    .nav-cta {
+      background: var(--terracotta); color: #fff !important;
+      padding: .45rem 1.3rem; border-radius: 2px;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--deep-green) !important; color: #fff !important; }
+
+    /* ── HERO ── */
+    .hero {
+      height: 100vh; min-height: 600px;
+      display: grid; grid-template-columns: 1fr 1fr; position: relative;
+      overflow: hidden; margin-top: 0;
+    }
+    .hero-left {
+      background: var(--deep-green);
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 10vh 6vw 8vh;
+      position: relative; z-index: 2;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(201,169,110,.15); border: 1px solid var(--gold);
+      color: var(--gold); font-size: .72rem; letter-spacing: .18em;
+      text-transform: uppercase; padding: .4rem 1rem;
+      border-radius: 2px; margin-bottom: 2rem;
+      width: fit-content;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      font-weight: 300; line-height: 1.1;
+      color: var(--cream);
+    }
+    .hero-title em { font-style: italic; color: var(--terracotta-light); }
+    .hero-subtitle {
+      color: rgba(248,243,236,.6); font-size: .9rem;
+      margin-top: 1.2rem; max-width: 360px;
+      letter-spacing: .03em;
+    }
+    .hero-stats {
+      display: flex; gap: 2rem; margin-top: 2.5rem;
+    }
+    .stat-item { color: var(--cream); }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 300; line-height: 1;
+      color: var(--gold);
+    }
+    .stat-label { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; opacity: .6; }
+    .hero-cta-group { display: flex; gap: 1rem; margin-top: 3rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-block; padding: .85rem 2rem;
+      background: var(--terracotta); color: #fff;
+      text-decoration: none; font-size: .82rem; font-weight: 400;
+      letter-spacing: .1em; text-transform: uppercase;
+      border-radius: 2px; transition: all .25s;
+    }
+    .btn-primary:hover { background: var(--terracotta-light); transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-block; padding: .85rem 2rem;
+      border: 1px solid rgba(248,243,236,.35); color: var(--cream);
+      text-decoration: none; font-size: .82rem; font-weight: 400;
+      letter-spacing: .1em; text-transform: uppercase;
+      border-radius: 2px; transition: all .25s;
+    }
+    .btn-outline:hover { border-color: var(--cream); background: rgba(248,243,236,.08); }
+
+    .hero-right {
+      position: relative; overflow: hidden;
+    }
+    .hero-img-main {
+      width: 100%; height: 100%; object-fit: cover;
+      display: block; transition: transform 8s ease;
+    }
+    .hero:hover .hero-img-main { transform: scale(1.03); }
+    .hero-img-overlay {
+      position: absolute; bottom: 2.5rem; left: -3rem;
+      width: 240px; height: 180px;
+      border: 4px solid var(--cream);
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,.25);
+      border-radius: 2px;
+    }
+    .hero-img-overlay img { width: 100%; height: 100%; object-fit: cover; }
+    .rating-pill {
+      position: absolute; top: 2rem; right: 2rem;
+      background: var(--cream); border-radius: 50px;
+      padding: .6rem 1.2rem;
+      display: flex; align-items: center; gap: .4rem;
+      font-size: .8rem; font-weight: 500;
+      box-shadow: 0 4px 20px rgba(0,0,0,.15);
+    }
+    .rating-pill .star { color: var(--gold); font-size: 1rem; }
+    .rating-pill strong { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; }
+
+    /* ── INTRO RIBBON ── */
+    .ribbon {
+      background: var(--terracotta);
+      padding: 1rem 0; overflow: hidden;
+    }
+    .ribbon-inner {
+      display: flex; gap: 4rem; width: max-content;
+      animation: marquee 18s linear infinite;
+      white-space: nowrap;
+    }
+    .ribbon-item {
+      font-size: .75rem; letter-spacing: .18em; text-transform: uppercase;
+      color: rgba(255,255,255,.85); font-weight: 400;
+    }
+    .ribbon-item::before { content: "✦"; margin-right: 1.5rem; opacity: .6; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── SECTIONS ── */
+    section { padding: 8rem 5vw; }
+
+    .section-label {
+      font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--terracotta); font-weight: 500; margin-bottom: .8rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300; line-height: 1.15; color: var(--deep-green);
+    }
+    .section-title em { font-style: italic; }
+    .section-body {
+      font-size: .95rem; color: var(--text-muted); max-width: 520px;
+      margin-top: 1.2rem; line-height: 1.85;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      background: var(--warm-white);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+    }
+    .about-images { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 280px 200px; gap: 1rem; }
+    .about-img-1 { grid-column: 1 / 3; border-radius: 2px; overflow: hidden; }
+    .about-img-2 { border-radius: 2px; overflow: hidden; }
+    .about-img-3 { border-radius: 2px; overflow: hidden; margin-top: 2rem; }
+    .about-images img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+    .about-images img:hover { transform: scale(1.04); }
+    .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 2.5rem; }
+    .feature-chip {
+      display: flex; align-items: center; gap: .7rem;
+      font-size: .8rem; letter-spacing: .05em; color: var(--text-muted);
+      background: var(--cream); padding: .65rem 1rem; border-radius: 2px;
+      border-left: 2px solid var(--terracotta);
+    }
+    .feature-chip .icon { font-size: 1rem; }
+
+    /* ── GALLERY ── */
+    .gallery { background: var(--deep-green); padding: 8rem 0; }
+    .gallery-header { padding: 0 5vw; margin-bottom: 3rem; }
+    .gallery-header .section-title { color: var(--cream); }
+    .gallery-header .section-label { color: var(--gold); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 280px 220px;
+      gap: .6rem; padding: 0 5vw;
+    }
+    .gallery-item { overflow: hidden; border-radius: 2px; }
+    .gallery-item:first-child { grid-row: 1 / 3; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+    .gallery-item:hover img { transform: scale(1.05); }
+
+    /* ── AMENITIES ── */
+    .amenities { background: var(--cream); }
+    .amenities-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem; margin-top: 3.5rem;
+    }
+    .amenity-card {
+      background: var(--warm-white); padding: 2rem 1.8rem;
+      border-radius: 2px; border: 1px solid var(--border);
+      transition: all .25s;
+    }
+    .amenity-card:hover { border-color: var(--terracotta); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,.07); }
+    .amenity-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+    .amenity-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 600; color: var(--deep-green); margin-bottom: .4rem;
+    }
+    .amenity-desc { font-size: .8rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ── ROOMS ── */
+    .rooms { background: var(--warm-white); }
+    .rooms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 3rem; }
+    .room-card {
+      background: var(--cream); padding: 1.5rem;
+      border-radius: 2px; text-align: center;
+      border: 1px solid var(--border);
+    }
+    .room-icon { font-size: 1.5rem; margin-bottom: .8rem; }
+    .room-name { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 600; color: var(--deep-green); }
+    .room-detail { font-size: .75rem; color: var(--text-muted); margin-top: .3rem; }
+
+    /* ── CALENDAR ── */
+    .calendar-section { background: var(--cream); }
+    .calendar-wrapper {
+      margin-top: 3rem;
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 2px; overflow: hidden;
+    }
+    .calendar-header-row {
+      background: var(--deep-green); padding: 1.5rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .calendar-title-area { color: var(--cream); }
+    .cal-month-year {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 300;
+    }
+    .cal-nav { display: flex; gap: .5rem; }
+    .cal-nav button {
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+      color: var(--cream); width: 36px; height: 36px;
+      border-radius: 2px; cursor: pointer; font-size: 1rem;
+      transition: background .2s; display: flex; align-items: center; justify-content: center;
+    }
+    .cal-nav button:hover { background: rgba(255,255,255,.2); }
+    .calendar-grid-wrap { padding: 1.5rem 2rem 2rem; }
+    .cal-days-header {
+      display: grid; grid-template-columns: repeat(7, 1fr);
+      gap: .3rem; margin-bottom: .5rem;
+    }
+    .cal-day-name {
+      text-align: center; font-size: .65rem; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--text-muted); padding: .5rem 0;
+    }
+    .cal-days {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: .3rem;
+    }
+    .cal-day {
+      aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+      font-size: .82rem; border-radius: 2px; cursor: default;
+      transition: all .15s;
+    }
+    .cal-day.empty { background: transparent; }
+    .cal-day.available {
+      background: rgba(42,61,53,.07); color: var(--text);
+    }
+    .cal-day.available:hover { background: rgba(42,61,53,.14); }
+    .cal-day.booked {
+      background: rgba(184,92,56,.12); color: var(--terracotta);
+      text-decoration: line-through; opacity: .6;
+    }
+    .cal-day.today {
+      background: var(--deep-green); color: var(--cream); font-weight: 500;
+    }
+    .cal-legend {
+      display: flex; gap: 1.5rem; margin-top: 1.2rem;
+      font-size: .75rem; color: var(--text-muted);
+    }
+    .legend-dot { width: 12px; height: 12px; border-radius: 2px; display: inline-block; margin-right: .4rem; }
+    .legend-available .legend-dot { background: rgba(42,61,53,.2); }
+    .legend-booked .legend-dot { background: rgba(184,92,56,.25); }
+    .cal-note {
+      margin-top: 1.2rem; padding: 1rem 1.5rem;
+      background: rgba(201,169,110,.1); border-left: 2px solid var(--gold);
+      font-size: .8rem; color: var(--text-muted); line-height: 1.7;
+    }
+    .cal-note a { color: var(--terracotta); text-decoration: none; }
+    .cal-note a:hover { text-decoration: underline; }
+    .cal-airbnb-btn {
+      display: inline-block; margin-top: 1.5rem;
+      padding: .75rem 2rem; background: var(--terracotta); color: #fff;
+      text-decoration: none; font-size: .82rem; letter-spacing: .08em;
+      text-transform: uppercase; border-radius: 2px; transition: background .2s;
+    }
+    .cal-airbnb-btn:hover { background: var(--deep-green); }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--deep-green); color: var(--cream); }
+    .contact .section-title { color: var(--cream); }
+    .contact .section-label { color: var(--gold); }
+    .contact .section-body { color: rgba(248,243,236,.65); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6rem; align-items: start; margin-top: 4rem; }
+    .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+    .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .contact-item-icon {
+      width: 42px; height: 42px; flex-shrink: 0;
+      background: rgba(201,169,110,.15); border: 1px solid rgba(201,169,110,.3);
+      border-radius: 2px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .contact-item-text h4 { font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); margin-bottom: .3rem; }
+    .contact-item-text p { font-size: .9rem; color: rgba(248,243,236,.8); }
+    .contact-item-text a { color: var(--terracotta-light); text-decoration: none; }
+
+    .contact-form {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1);
+      padding: 2.5rem; border-radius: 2px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; }
+    .form-group.full { margin-bottom: 1rem; }
+    .form-group label { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(248,243,236,.5); }
+    .form-group input, .form-group textarea, .form-group select {
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+      color: var(--cream); padding: .85rem 1rem; border-radius: 2px;
+      font-family: 'Jost', sans-serif; font-size: .9rem; font-weight: 300;
+      transition: border-color .2s; outline: none; resize: vertical;
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(248,243,236,.3); }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: var(--terracotta-light);
+    }
+    .form-group select option { background: var(--deep-green); }
+    .btn-submit {
+      width: 100%; margin-top: 1.5rem;
+      background: var(--terracotta); color: #fff; border: none;
+      padding: 1rem 2rem; font-family: 'Jost', sans-serif;
+      font-size: .82rem; font-weight: 400; letter-spacing: .12em; text-transform: uppercase;
+      border-radius: 2px; cursor: pointer; transition: all .25s;
+    }
+    .btn-submit:hover { background: var(--terracotta-light); transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111; color: rgba(255,255,255,.45);
+      padding: 3rem 5vw; display: flex;
+      align-items: center; justify-content: space-between; flex-wrap: gap;
+      font-size: .78rem;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; color: rgba(255,255,255,.7);
+      font-weight: 300;
+    }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { color: rgba(255,255,255,.4); text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: var(--terracotta-light); }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .fade-in {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; height: auto; }
+      .hero-left { padding: 9rem 6vw 5rem; min-height: 75vh; }
+      .hero-right { height: 50vw; }
+      .hero-img-overlay { display: none; }
+      .about { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:first-child { grid-column: 1 / 3; grid-row: auto; height: 280px; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">L'îlot <span>Bocquel</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Le gîte</a></li>
+    <li><a href="#gallery">Photos</a></li>
+    <li><a href="#amenities">Équipements</a></li>
+    <li><a href="#calendar">Disponibilités</a></li>
+    <li><a href="#contact" class="nav-cta">Nous contacter</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-badge">✦ Meublé de tourisme 4 étoiles — Angers</span>
+    <h1 class="hero-title">
+      L'îlot<br><em>Bocquel</em><br>Angers
+    </h1>
+    <p class="hero-subtitle">Maison neuve de 109 m² avec jardin, 5 chambres, 3 salles de bain. Un havre de paix dans un quartier calme et durable.</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Voyageurs</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Chambres</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">109</div>
+        <div class="stat-label">m²</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">⭐5.0</div>
+        <div class="stat-label">19 avis</div>
+      </div>
+    </div>
+    <div class="hero-cta-group">
+      <a href="https://www.airbnb.com/rooms/49258017" target="_blank" class="btn-primary">Réserver sur Airbnb</a>
+      <a href="#contact" class="btn-outline">Nous écrire</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6NDkyNTgwMTc=/original/81e444f5-1e9e-451a-a616-8c03b5cccb5c.jpeg" alt="L'îlot Bocquel - façade" class="hero-img-main" />
+    <div class="hero-img-overlay">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-49258017/original/b9d696be-3393-499d-a13c-2ba6d77c9184.jpeg" alt="Salon" />
+    </div>
+    <div class="rating-pill">
+      <span class="star">★</span>
+      <strong>5.0</strong>
+      <span style="color:#999; font-size:.75rem;">· 19 avis</span>
+    </div>
+  </div>
+</section>
+
+<!-- RIBBON -->
+<div class="ribbon">
+  <div class="ribbon-inner">
+    <span class="ribbon-item">Superhost Charlotte</span>
+    <span class="ribbon-item">Meublé 4 étoiles</span>
+    <span class="ribbon-item">Location à la semaine</span>
+    <span class="ribbon-item">2 Parkings gratuits</span>
+    <span class="ribbon-item">Jardin & Barbecue</span>
+    <span class="ribbon-item">WiFi Fibre optique</span>
+    <span class="ribbon-item">Note 5/5 — 19 avis</span>
+    <span class="ribbon-item">Superhost Charlotte</span>
+    <span class="ribbon-item">Meublé 4 étoiles</span>
+    <span class="ribbon-item">Location à la semaine</span>
+    <span class="ribbon-item">2 Parkings gratuits</span>
+    <span class="ribbon-item">Jardin & Barbecue</span>
+    <span class="ribbon-item">WiFi Fibre optique</span>
+    <span class="ribbon-item">Note 5/5 — 19 avis</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-images fade-in">
+    <div class="about-img-1" style="height:280px;">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-49258017/original/e78c0c57-ce93-4814-8980-81cb67779be8.jpeg" alt="Cuisine équipée" />
+    </div>
+    <div class="about-img-2">
+      <img src="https://a0.muscache.com/im/pictures/5261577f-b850-4f95-9dcb-c67127955306.jpg" alt="Chambre" />
+    </div>
+    <div class="about-img-3">
+      <img src="https://a0.muscache.com/im/pictures/c04e6504-1f09-400c-86c0-b7d1d3c93828.jpg" alt="Jardin" />
+    </div>
+  </div>
+  <div class="fade-in">
+    <p class="section-label">Le gîte</p>
+    <h2 class="section-title">Une maison neuve<br><em>au cœur d'Angers</em></h2>
+    <p class="section-body">
+      Construit en 2020, L'îlot Bocquel est un gîte labellisé 4 étoiles de 109 m², idéalement situé dans un quartier calme et engagé dans une démarche de développement durable. Parfait pour des séjours en famille ou entre amis, de samedi à samedi.
+    </p>
+    <p class="section-body" style="margin-top:.8rem;">
+      La maison dispose d'une cuisine entièrement équipée (électroménager Siemens, Electrolux, Bosch), d'un salon avec TV Sony 55" 4K, d'un accès direct au jardin et d'une terrasse avec table de 8 couverts et barbecue électrique.
+    </p>
+    <div class="about-features">
+      <div class="feature-chip"><span class="icon">🌿</span> Quartier durable</div>
+      <div class="feature-chip"><span class="icon">🏡</span> Maison neuve 2020</div>
+      <div class="feature-chip"><span class="icon">👶</span> Équipements bébé</div>
+      <div class="feature-chip"><span class="icon">🚭</span> Non-fumeur</div>
+      <div class="feature-chip"><span class="icon">🅿️</span> 2 parkings gratuits</div>
+      <div class="feature-chip"><span class="icon">🚲</span> Stockage vélos</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header fade-in">
+    <p class="section-label">Photos</p>
+    <h2 class="section-title">Découvrez<br><em>chaque espace</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6NDkyNTgwMTc=/original/81e444f5-1e9e-451a-a616-8c03b5cccb5c.jpeg" alt="Façade" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-49258017/original/b9d696be-3393-499d-a13c-2ba6d77c9184.jpeg" alt="Salon" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://a0.muscache.com/im/pictures/hosting/Hosting-49258017/original/e78c0c57-ce93-4814-8980-81cb67779be8.jpeg" alt="Cuisine" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://a0.muscache.com/im/pictures/5261577f-b850-4f95-9dcb-c67127955306.jpg" alt="Chambre 1" />
+    </div>
+    <div class="gallery-item">
+      <img src="https://a0.muscache.com/im/pictures/c04e6504-1f09-400c-86c0-b7d1d3c93828.jpg" alt="Jardin" />
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="amenities" id="amenities">
+  <div class="fade-in">
+    <p class="section-label">Équipements</p>
+    <h2 class="section-title">Tout le confort<br><em>pour votre séjour</em></h2>
+  </div>
+  <div class="amenities-grid">
+    <div class="amenity-card fade-in">
+      <div class="amenity-icon">🍳</div>
+      <div class="amenity-name">Cuisine complète</div>
+      <div class="amenity-desc">Siemens, Electrolux, Bosch — four, lave-vaisselle, réfrigérateur, gazinière, Tassimo, robot multifonction…</div>
+    </div>
+    <div class="amenity-card fade-in">
+      <div class="amenity-icon">📺</div>
+      <div class="amenity-name">Salon connecté</div>
+      <div class="amenity-desc">TV Sony 55" 4K connectée, 2 canapés, table basse. Espace de vie lumineux et agréable.</div>
+    </div>
+    <div class="amenity-card fade-in">
+      <div class="amenity-icon">🌐</div>
+      <div class="amenity-name">WiFi Fibre optique</div>
+      <div class="amenity-desc">Connexion très haut débit pour tous vos besoins, télétravail inclus. Espace bureau dans chaque chambre.</div>
+    </div>
+    <div class="amenity-card fade-in">
+      <div class="amenity-icon">🌿</div>
+      <div class="amenity-name">Jardin & Terrasse</div>
+      <div class="amenity-desc">Table de jardin 8 pers., 8 fauteuils, parasol, barbecue électrique. Accès depuis le RDC.</div>
+    </div>
+    <div class="amenity-card fade-in">
+      <div class="amenity-icon">🅿️</div>
+      <div class="amenity-name">2 parkings gratuits</div>
+      <div class="amenity-desc">Deux places de stationnement sous le porche d'entrée, sécurisées et incluses.</div>
+    </div>
+    <div class="amenity-card fade-in">
+      <div class="amenity-icon">🚿</div>
+      <div class="amenity-name">3 salles de bain</div>
+      <div class="amenity-desc">Grandes douches italiennes, sèche-serviettes électrique, double vasque dans la salle de bain principale.</div>
+    </div>
+    <div class="amenity-card fade-in">
+      <div class="amenity-icon">🧺</div>
+      <div class="amenity-name">Buanderie</div>
+      <div class="amenity-desc">Lave-linge 10 kg Hotpoint et sèche-linge, dressing. Idéal pour les séjours d'une semaine.</div>
+    </div>
+    <div class="amenity-card fade-in">
+      <div class="amenity-icon">👶</div>
+      <div class="amenity-name">Équipements bébé</div>
+      <div class="amenity-desc">Lit pliant, chaise haute, baignoire, table à langer, transat — sur demande, tout est prévu.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="rooms" id="rooms">
+  <div class="fade-in">
+    <p class="section-label">Hébergement</p>
+    <h2 class="section-title">5 chambres<br><em>pour 8 personnes</em></h2>
+    <p class="section-body">Toutes les chambres disposent d'un bureau et d'un grand placard. Literie neuve de qualité.</p>
+  </div>
+  <div class="rooms-grid">
+    <div class="room-card fade-in">
+      <div class="room-icon">🛏️</div>
+      <div class="room-name">Chambre 1 — RDC</div>
+      <div class="room-detail">Lit 160×200 · Salle de douche privative 140×100 · Accès terrasse</div>
+    </div>
+    <div class="room-card fade-in">
+      <div class="room-icon">🛏️</div>
+      <div class="room-name">Chambre 2 — Étage</div>
+      <div class="room-detail">Lit 160×200 · Grand placard · Bureau</div>
+    </div>
+    <div class="room-card fade-in">
+      <div class="room-icon">🛏️</div>
+      <div class="room-name">Chambre 3 — Étage</div>
+      <div class="room-detail">Lit 140×190 · Salle de douche attenante 120×80</div>
+    </div>
+    <div class="room-card fade-in">
+      <div class="room-icon">🛏️</div>
+      <div class="room-name">Chambre 4 — Étage</div>
+      <div class="room-detail">Lit 140×190 · Grand placard · Bureau</div>
+    </div>
+    <div class="room-card fade-in">
+      <div class="room-icon">🛏️</div>
+      <div class="room-name">Chambre 5 — Étage</div>
+      <div class="room-detail">Lit 90×190 · Grand placard · Bureau</div>
+    </div>
+  </div>
+</section>
+
+<!-- CALENDAR -->
+<section class="calendar-section" id="calendar">
+  <div class="fade-in">
+    <p class="section-label">Disponibilités</p>
+    <h2 class="section-title">Planifiez<br><em>votre séjour</em></h2>
+    <p class="section-body">Consultez les disponibilités ci-dessous. Location à la semaine, du samedi au samedi.</p>
+  </div>
+  <div class="calendar-wrapper fade-in">
+    <div class="calendar-header-row">
+      <div class="calendar-title-area">
+        <div class="cal-month-year" id="calMonthYear">Chargement…</div>
+        <div style="font-size:.72rem; color:rgba(248,243,236,.5); margin-top:.2rem; letter-spacing:.08em;">
+          Cliquez sur Airbnb pour les tarifs exacts
+        </div>
+      </div>
+      <div class="cal-nav">
+        <button onclick="changeMonth(-1)">‹</button>
+        <button onclick="changeMonth(1)">›</button>
+      </div>
+    </div>
+    <div class="calendar-grid-wrap">
+      <div class="cal-days-header">
+        <div class="cal-day-name">Dim</div>
+        <div class="cal-day-name">Lun</div>
+        <div class="cal-day-name">Mar</div>
+        <div class="cal-day-name">Mer</div>
+        <div class="cal-day-name">Jeu</div>
+        <div class="cal-day-name">Ven</div>
+        <div class="cal-day-name">Sam</div>
+      </div>
+      <div class="cal-days" id="calDays"></div>
+      <div class="cal-legend">
+        <span class="legend-available"><span class="legend-dot"></span>Disponible</span>
+        <span class="legend-booked"><span class="legend-dot" style="background:rgba(184,92,56,.4);"></span>Réservé</span>
+      </div>
+      <div class="cal-note">
+        📌 <strong>Pour des disponibilités en temps réel</strong>, cliquez sur le bouton ci-dessous pour accéder à l'annonce Airbnb officielle. Le calendrier se met à jour automatiquement à chaque réservation.
+      </div>
+      <a href="https://www.airbnb.com/rooms/49258017" target="_blank" class="cal-airbnb-btn">
+        Voir les disponibilités sur Airbnb →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="fade-in">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title">Une question ?<br><em>Écrivez-nous</em></h2>
+    <p class="section-body">Charlotte répond rapidement à toutes vos demandes. N'hésitez pas à nous contacter pour toute question sur le gîte ou votre séjour.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info fade-in">
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div class="contact-item-text">
+          <h4>Adresse</h4>
+          <p>11 Square Germaine Montero<br>49000 Angers, France</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">✉️</div>
+        <div class="contact-item-text">
+          <h4>Email</h4>
+          <p><a href="mailto:lilotbocquel@gmail.com">lilotbocquel@gmail.com</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📅</div>
+        <div class="contact-item-text">
+          <h4>Mode de location</h4>
+          <p>À la semaine · Du samedi au samedi</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">⭐</div>
+        <div class="contact-item-text">
+          <h4>Superhost Airbnb</h4>
+          <p>Charlotte · 5 ans d'expérience · Note 5.0/5</p>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form fade-in">
+      <form action="https://formsubmit.co/lilotbocquel@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Nouvelle demande depuis le site L'îlot Bocquel" />
+        <input type="hidden" name="_next" value="merci.html" />
+        <input type="hidden" name="_captcha" value="false" />
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom *</label>
+            <input type="text" name="prenom" placeholder="Marie" required />
+          </div>
+          <div class="form-group">
+            <label>Nom *</label>
+            <input type="text" name="nom" placeholder="Dupont" required />
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>Email *</label>
+          <input type="email" name="email" placeholder="marie.dupont@email.com" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Arrivée souhaitée</label>
+            <input type="date" name="arrivee" />
+          </div>
+          <div class="form-group">
+            <label>Départ souhaité</label>
+            <input type="date" name="depart" />
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>Nombre de voyageurs</label>
+          <select name="voyageurs">
+            <option value="">-- Sélectionner --</option>
+            <option>1–2 personnes</option>
+            <option>3–4 personnes</option>
+            <option>5–6 personnes</option>
+            <option>7–8 personnes</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Votre message *</label>
+          <textarea name="message" rows="4" placeholder="Posez-nous vos questions…" required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Envoyer le message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">L'îlot Bocquel — Angers</div>
+  <div class="footer-links">
+    <a href="https://www.airbnb.com/rooms/49258017" target="_blank">Airbnb</a>
+    <a href="mailto:lilotbocquel@gmail.com">Contact</a>
+    <a href="#top">Haut de page</a>
+  </div>
+  <div>© 2025 L'îlot Bocquel · Tous droits réservés</div>
+</footer>
+
+<script>
+  // ── NAV scroll effect ──
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // ── Scroll animations ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ── Calendar ──
+  // Dates réservées fictives (à remplacer par le vrai iCal ou laisser comme démo)
+  // Format: YYYY-MM-DD
+  const bookedDates = new Set([
+    // Exemple de semaines réservées (remplacées par l'iCal Airbnb)
+  ]);
+
+  let currentYear = new Date().getFullYear();
+  let currentMonth = new Date().getMonth();
+
+  const monthNames = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+
+  function renderCalendar() {
+    const el = document.getElementById('calDays');
+    const header = document.getElementById('calMonthYear');
+    el.innerHTML = '';
+    header.textContent = monthNames[currentMonth] + ' ' + currentYear;
+
+    const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+    const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+    const today = new Date();
+
+    for (let i = 0; i < firstDay; i++) {
+      const d = document.createElement('div');
+      d.className = 'cal-day empty';
+      el.appendChild(d);
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dateStr = `${currentYear}-${String(currentMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const div = document.createElement('div');
+      const isBooked = bookedDates.has(dateStr);
+      const isToday = today.getFullYear() === currentYear && today.getMonth() === currentMonth && today.getDate() === d;
+      div.className = 'cal-day ' + (isToday ? 'today' : isBooked ? 'booked' : 'available');
+      div.textContent = d;
+      el.appendChild(div);
+    }
+  }
+
+  function changeMonth(dir) {
+    currentMonth += dir;
+    if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+    if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+    renderCalendar();
+  }
+
+  renderCalendar();
+</script>
+</body>
+</html>
